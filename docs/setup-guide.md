@@ -2,9 +2,13 @@
 
 **Curso:** GitHub Copilot, .NET, APIs y Oracle PL/SQL  
 **Proyecto:** Insurance Claims Platform  
-**Versión:** 1.0 · 28/11/2026
+**Versión:** 1.1 · 28/11/2026
 
-Elige **un único itinerario**. Todos utilizan los mismos laboratorios y comprobaciones. Codespaces es la opción recomendada y se ha validado desde una creación limpia en este repositorio. Las alternativas VS Code local y Remote SSH requieren infraestructura autorizada; no se han probado todas las combinaciones de sistemas operativos y hardware con esta versión.
+El objetivo es disponer de un entorno listo para trabajar con GitHub Copilot, .NET y Oracle, sin instalar manualmente los componentes de la aplicación.
+
+**Elige un único itinerario de la tabla. No tienes que realizar las cuatro instalaciones.** Después sigue los apartados comunes D y E y continúa con P00. Consulta F para guardar y detener el entorno y G si aparece una incidencia.
+
+Si preparas el entorno antes de la clase, deténlo al acabar las comprobaciones y conserva el mismo entorno para la siguiente sesión. No es necesario instalar Copilot CLI todavía.
 
 ## 0. Antes de empezar
 
@@ -13,11 +17,20 @@ Elige **un único itinerario**. Todos utilizan los mismos laboratorios y comprob
 - Conexión a Internet y permisos corporativos correspondientes.
 - Usa exclusivamente datos ficticios. No compartas secretos, tokens, contraseñas ni código real de producción con Copilot. No adjuntes .devcontainer/.env ni la salida de env o printenv. Ocultar un archivo en VS Code o ignorarlo en Git no impide necesariamente que un agente lo lea.
 
-| Itinerario | Dónde se ejecuta Docker | Qué necesitas en tu equipo |
-|---|---|---|
-| A — Codespaces (recomendado) | GitHub | Navegador |
-| B — VS Code local | Tu equipo Linux o Windows/WSL 2 | VS Code, Git, Docker y Dev Containers |
-| C — VS Code Remote SSH | Servidor Linux autorizado | VS Code, Remote SSH, Dev Containers y acceso SSH |
+### Elige cómo trabajar
+
+| Modalidad | Dónde se ejecutan .NET y Oracle | Qué necesitas | Instrucciones |
+|---|---|---|---|
+| A1 — Codespaces en navegador (recomendada) | GitHub | Navegador y acceso a GitHub | [Crear y abrir el Codespace](#a1-crear-el-entorno) → [terminal](#a2-abrir-la-terminal) → D |
+| A3 — Codespaces en VS Code de escritorio | GitHub | VS Code y extensión GitHub Codespaces | [Conectar VS Code al Codespace](#a3-codespaces-desde-vs-code-de-escritorio) → D |
+| B — VS Code con Docker local | Tu equipo Linux x86-64 o Windows con WSL 2 | VS Code, Git, Docker y Dev Containers | [Preparación local](#b-vs-code-con-docker-local) → D |
+| C — VS Code Remote SSH | Servidor Linux x86-64 autorizado | VS Code, Remote SSH, Dev Containers y acceso SSH | [Preparación remota](#c-vs-code-remote-ssh) → D |
+
+**Si solo quieres utilizar VS Code de escritorio, elige A3:** no necesitas instalar Docker, WSL ni Oracle en tu ordenador. A1 y A3 son dos interfaces del mismo Codespace; no crees uno distinto para cada una.
+
+**Alcance de validación:** se ha comprobado el aprovisionamiento limpio de este repositorio público en Codespaces con sus pruebas de aplicación y base de datos. A3 utiliza ese mismo entorno remoto, aunque no se ha ensayado cada cliente de escritorio. Las modalidades B y C son alternativas que requieren un host compatible y autorizado; no se garantiza el funcionamiento de todas las instalaciones locales ni se ha probado la versión definitiva en todos esos entornos. Si tu equipo no cumple los requisitos, elige A1 o A3.
+
+**Antes de elegir Codespaces:** comprueba [Billing and licensing](https://github.com/settings/billing) y tus [Codespaces existentes](https://github.com/codespaces). Si tienes 120 core-hours disponibles, una máquina de 4 cores consume 4 core-hours por hora activa (30 horas teóricas). El almacenamiento tiene cuota independiente y puede seguir consumiéndose con el entorno detenido. No presupongas que tu licencia de Copilot incluye computación. Consulta a TI si utilizas una cuenta gestionada.
 
 Para B y C, el entorno declara 4 CPU, 16 GB de RAM y 32 GB de almacenamiento disponibles para Docker. Deja margen adicional para el SO y las imágenes. Para ARM u otras arquitecturas no validadas, utiliza Codespaces. No necesitas instalar .NET, Node ni Oracle directamente.
 
@@ -26,7 +39,7 @@ Para B y C, el entorno declara 4 CPU, 16 GB de RAM y 32 GB de almacenamiento dis
 ### A1. Crear el entorno
 
 1. Inicia sesión en GitHub con tu cuenta autorizada.
-2. Abre el [repositorio del curso](https://github.com/pacosepulveda/github-copilot-dotnet-oracle-student-labs). Si vas a guardar cambios en GitHub, crea tu propio fork con **Fork → Create fork** (si tu política lo permite) y trabaja desde él. Si no está permitido, sigue las instrucciones del instructor para conservar tus cambios.
+2. Abre el [repositorio del curso](https://github.com/pacosepulveda/github-copilot-dotnet-oracle-student-labs). Para empezar P00 no necesitas un fork. Si tu política permite forks, puedes crear uno con **Fork → Create fork** y seleccionar la rama de inicio indicada. GitHub también puede vincular el Codespace a un fork al realizar un commit o push desde un repositorio público sin permiso de escritura. Si no se permite publicar tus cambios, sigue el procedimiento de conservación del apartado F.
 3. Pulsa **Code → Codespaces → New with options** (puede estar en el menú de tres puntos). También puedes usar el [enlace directo de creación](https://github.com/codespaces/new?hide_repo_select=true&repo=1475506645) para el repositorio original.
 4. Selecciona la rama `main` (o la indicada por el instructor), máquina de **4 cores / 16 GB RAM / 32 GB disco** y la configuración Dev Container del proyecto.
 5. Pulsa **Create codespace**. La primera creación puede requerir aproximadamente 5–20 minutos. Se descargan imágenes, se prepara Oracle, se compila y se ejecutan pruebas automáticamente. Espera la finalización del bootstrap.
@@ -47,13 +60,26 @@ test -w . && echo "Escritura OK" || echo "Sin permisos de escritura"
 
 El usuario previsto es `vscode` y la ruta configurada dentro del contenedor es `/workspaces/github-copilot-dotnet-oracle-labs` (conserva ese nombre aunque el repositorio público se llame student-labs). No necesitas ejecutar Reopen in Container.
 
-Si prefieres usar VS Code de escritorio como interfaz de Codespaces, instala [GitHub Codespaces](https://marketplace.visualstudio.com/items?itemName=GitHub.codespaces), inicia sesión y abre el Codespace existente desde la extensión. Docker y las compilaciones seguirán ejecutándose en GitHub. No necesitas Docker en tu portátil.
+Si trabajas desde el navegador, **continúa en [D — Validación común](#d-validación-común)**.
 
-**Continúa en D.**
+### A3. Codespaces desde VS Code de escritorio
+
+Esta modalidad sirve también en macOS, siempre que VS Code y la conexión al servicio sean compatibles. El hardware local no necesita ejecutar Oracle ni Docker.
+
+1. Instala [Visual Studio Code](https://code.visualstudio.com/download), si aún no lo tienes.
+2. En VS Code abre Extensions (Ctrl+Shift+X en Windows/Linux; Cmd+Shift+X en macOS). Busca e instala [GitHub Codespaces](https://marketplace.visualstudio.com/items?itemName=GitHub.codespaces).
+3. Si todavía no tienes Codespace, sigue A1. No crees otro si ya tienes uno para el curso.
+4. Abre [Tus Codespaces](https://github.com/codespaces) en el navegador, localiza el entorno, abre su menú de tres puntos y elige **Open in Visual Studio Code**. Si el navegador solicita abrir VS Code, confirma. Alternativamente, en VS Code abre la paleta F1, busca **Codespaces: Connect to Codespace** y selecciona el entorno.
+5. Autentícate con la misma cuenta GitHub. Espera la conexión y la instalación de extensiones remotas.
+6. Comprueba el indicador remoto de VS Code: debe identificar tu Codespace. Abre una terminal integrada y ejecuta los comandos de A2.
+
+No clones el repositorio en el portátil ni ejecutes Reopen in Container para esta modalidad. Los ficheros, el terminal, Docker y Oracle están en GitHub. Cerrar el editor local no detiene necesariamente el Codespace.
+
+**Continúa en [D — Validación común](#d-validación-común).**
 
 ## B. VS Code con Docker local
 
-Consulta a TI antes de instalar software en un equipo corporativo. Si no dispones de permisos, usa A.
+Consulta a TI antes de instalar software en un equipo corporativo. Si no dispones de permisos o no tienes Docker operativo, usa A1/A3. **No es necesario instalar Docker durante la clase.** En Windows utiliza WSL 2 y contenedores Linux; en Linux usa un host x86-64. macOS con Docker local y ARM no se han validado para este curso: utiliza Codespaces o un servidor remoto compatible.
 
 ### B1. Windows con WSL 2
 
@@ -70,7 +96,7 @@ Si WSL no está instalado y tienes autorización, desde PowerShell como administ
 wsl --install -d Ubuntu
 ```
 
-Reinicia si se solicita, abre Ubuntu y crea el usuario. Comprueba que la distribución utiliza WSL 2.
+Reinicia si se solicita, abre Ubuntu y crea el usuario. Comprueba que la distribución utiliza WSL 2 con `wsl --list --verbose`. Si ya dispones de una distribución autorizada, reutilízala; no necesitas crear otra.
 
 Instala [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) con backend WSL 2 y activa la integración de Ubuntu en Settings → Resources → WSL Integration. Utiliza contenedores Linux. Comprueba las [condiciones de licencia de Docker Desktop](https://docs.docker.com/subscription-billing/desktop-license/) para tu organización antes de instalarlo.
 
@@ -97,7 +123,7 @@ docker compose version
 docker info --format 'CPU={{.NCPU}} RAM(bytes)={{.MemTotal}}'
 ```
 
-Docker debe mostrar cliente y servidor. Si faltan permisos, consulta al administrador; no cambies el socket a permisos inseguros. Clona el repositorio (usa la URL de tu fork si vas a hacer push):
+Docker debe mostrar cliente y servidor. Verifica también el espacio libre del disco de Docker (en Docker Desktop, revisa su configuración de almacenamiento; en Linux, consulta `docker info` y `df -h` en la ubicación de sus datos). Debes disponer de los recursos indicados, no solo tenerlos instalados en el equipo. Si faltan permisos, consulta al administrador; no cambies el socket a permisos inseguros. Clona el repositorio (usa la URL de tu fork si vas a hacer push):
 
 ```bash
 mkdir -p ~/training
@@ -108,7 +134,7 @@ git switch main
 code .
 ```
 
-En WSL guarda el clon bajo tu directorio Linux, no bajo /mnt/c. Si ya existe un clon, revisa su estado y remoto antes de reutilizarlo.
+En WSL guarda el clon bajo tu directorio Linux, no bajo /mnt/c. Si ya existe un clon, revisa su estado y remoto antes de reutilizarlo. Si `code .` no funciona, abre VS Code en Windows, pulsa F1 → **WSL: Connect to WSL** y abre la carpeta Linux del clon. En Linux nativo abre la carpeta con File → Open Folder.
 
 ### B3. Abrir el Dev Container
 
@@ -131,7 +157,7 @@ test -w . && echo "Escritura OK" || echo "Sin permisos de escritura"
 
 Usuario vscode, ruta /workspaces/github-copilot-dotnet-oracle-labs y Escritura OK. Si todavía estás en el host, revisa el paso anterior.
 
-**Continúa en D.**
+**Continúa en [D — Validación común](#d-validación-común).**
 
 ## C. VS Code Remote SSH
 
@@ -139,18 +165,18 @@ El administrador debe facilitar un servidor Linux autorizado, con Docker, Git, B
 
 1. Instala [Remote - SSH](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh) y [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers).
 2. Pulsa Ctrl+Shift+P → **Remote-SSH: Connect to Host...**. Introduce usuario@servidor sustituyendo ambos valores por los asignados. Verifica la huella SSH con el administrador. Si usas claves, entrega solo la pública.
-3. En el terminal SSH verifica Docker y clona el repositorio como en B2, salvo que el administrador haya preparado ya un clon.
+3. En el terminal SSH verifica Docker y clona el repositorio como en B2, salvo que el administrador haya preparado ya un clon. Los comandos de instalación de WSL y Docker Desktop no corresponden a esta modalidad. El servidor debe disponer de Docker Engine y Compose ya operativos.
 4. Abre la raíz del repositorio remoto mediante File → Open Folder o code . desde esa carpeta.
 5. Pulsa Ctrl+Shift+P → **Dev Containers: Reopen in Container**. Instala la extensión en el contexto remoto si se solicita.
 6. Espera el bootstrap y ejecuta las comprobaciones B4.
 
 El indicador SSH por sí solo no significa que estés dentro del contenedor. No necesitas Docker ni WSL en el portátil.
 
-**Continúa en D.**
+**Continúa en [D — Validación común](#d-validación-común).**
 
 ## D. Validación común
 
-Ejecuta estos comandos uno a uno dentro del Dev Container. Si alguno falla, no continúes hasta revisar la incidencia.
+Este apartado es obligatorio para las cuatro modalidades. Ejecuta los comandos **uno a uno en la terminal integrada del entorno de desarrollo**, no en PowerShell, ni en una terminal SSH del host, ni en una terminal WSL fuera del contenedor. Antes de empezar, comprueba que estás en la raíz del proyecto con `pwd` y `test -f Insurance.slnx && echo "Repositorio OK"`. Si alguno falla, no continúes hasta revisar la incidencia.
 
 ```bash
 bash scripts/doctor.sh
@@ -222,8 +248,6 @@ Puedes usar el correo noreply de [GitHub Settings → Emails](https://github.com
 5. Contrasta la respuesta con el código y la consulta ejecutada. Localiza las completaciones inline, Chat y Agent Mode si están habilitados. No eludas políticas corporativas.
 6. Antes de P08, instala Copilot CLI con `bash scripts/install-cli.sh` siguiendo la guía del laboratorio. No es requisito para P00.
 
-Continúa con [P00 — Incorporación al equipo](../labs/P00/README.md).
-
 ### Checklist de preparación
 
 - [ ] Estoy dentro del Dev Container, en la rama indicada y con permisos de escritura.
@@ -232,6 +256,8 @@ Continúa con [P00 — Incorporación al equipo](../labs/P00/README.md).
 - [ ] He comprobado la API.
 - [ ] Copilot Chat responde con mi identidad autorizada.
 - [ ] Conozco las modalidades disponibles y no he compartido secretos.
+
+Si todas las comprobaciones son correctas, el entorno está preparado. Continúa con [P00 — Incorporación al equipo](../labs/P00/README.md) cuando lo indique el instructor. Si estás preparando el entorno antes de clase, sigue F2 o F3 para detenerlo sin perder tu trabajo.
 
 ## F. Guardar, detener y limpiar
 
@@ -258,7 +284,7 @@ Sustituye la ruta por los archivos que hayas modificado. Si ya existe la rama, u
 git push -u origin trabajo/p01
 ```
 
-No intentes escribir en el repositorio original sin autorización. Si no puedes hacer push, conserva una copia autorizada del trabajo (incluidos archivos nuevos) antes de borrar nada. Nunca publiques secretos, archivos .env ni código no autorizado. Git no guarda por sí solo el estado de Oracle: conserva por separado los scripts y evidencias necesarios.
+No intentes escribir en el repositorio original sin autorización. Si trabajas con un fork, recuerda que los laboratorios se publicarán progresivamente. Cuando el instructor anuncie un nuevo checkpoint, sigue sus instrucciones de sincronización; un fork no se actualiza necesariamente por sí solo. No ejecutes reset --hard, clean ni sobrescribas ramas con trabajo pendiente. Si no puedes hacer push, conserva una copia autorizada del trabajo (incluidos archivos nuevos) antes de borrar nada. Nunca publiques secretos, archivos .env ni código no autorizado. Git no guarda por sí solo el estado de Oracle: conserva por separado los scripts y evidencias necesarios.
 
 ### F2. Codespaces: parar, reanudar, eliminar
 
@@ -333,6 +359,8 @@ Reopen in Container cambia el entorno donde se ejecutan terminal, herramientas y
 
 ## Referencias
 
+- [Abrir un Codespace existente](https://docs.github.com/es/codespaces/developing-in-a-codespace/opening-an-existing-codespace)
+- [Control de versiones en Codespaces](https://docs.github.com/en/codespaces/developing-in-a-codespace/using-source-control-in-your-codespace)
 - [Crear un Codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/creating-a-codespace-for-a-repository)
 - [Ciclo de vida de Codespaces](https://docs.github.com/en/codespaces/about-codespaces/understanding-the-codespace-lifecycle)
 - [Dev Containers](https://code.visualstudio.com/docs/devcontainers/containers)
