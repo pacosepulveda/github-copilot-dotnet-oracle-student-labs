@@ -1,8 +1,23 @@
 # GitHub Copilot — .NET, APIs y Oracle PL/SQL (laboratorios del alumno)
 
-Insurance Claims Platform, escenario ficticio para formación. Baseline **P00 validada** (tag `course-start-v1.0.0`).
+Insurance Claims Platform, escenario ficticio para formación. Entorno inicial P00 validado en GitHub Codespaces.
 
-## 1. Crear tu Codespace
+## Empieza aquí: elige tu entorno
+
+**[Guía completa de preparación del entorno (P00)](docs/setup-guide.md)**. Lee los requisitos iniciales y sigue solo uno de estos cuatro itinerarios:
+
+| Modalidad | Instalación en tu equipo | Pasos |
+|---|---|---|
+| Codespaces en navegador (recomendada) | Ninguna | [A1 y A2](docs/setup-guide.md#a1-crear-el-entorno) |
+| Codespaces en VS Code de escritorio | VS Code + extensión GitHub Codespaces | [A3](docs/setup-guide.md#a3-codespaces-desde-vs-code-de-escritorio) |
+| VS Code con Docker local (Linux o Windows/WSL 2) | VS Code, Docker, Git y Dev Containers | [B](docs/setup-guide.md#b-vs-code-con-docker-local) |
+| VS Code con Remote SSH | VS Code, Remote SSH, Dev Containers y servidor preparado | [C](docs/setup-guide.md#c-vs-code-remote-ssh) |
+
+En las dos modalidades Codespaces, .NET y Oracle se ejecutan en GitHub. Si únicamente prefieres VS Code de escritorio, elige la segunda: no necesitas Docker ni WSL. Las alternativas local y SSH requieren infraestructura autorizada y no están validadas en todas las configuraciones.
+
+Todos los itinerarios terminan en la [validación común](docs/setup-guide.md#d-validación-común) y la [comprobación de Git y Copilot](docs/setup-guide.md#e-git-y-github-copilot). Si puedes, completa la preparación antes de la clase y conserva el entorno detenido.
+
+## 1. Crear tu Codespace (inicio rápido; solo modalidades cloud)
 
 1. Abre este repositorio en GitHub y pulsa el botón verde **`< > Code`** → pestaña **Codespaces** → **`+`** (o usa este enlace directo: `https://github.com/codespaces/new?hide_repo_select=true&repo=1475506645`).
 2. Si usas **"New with options"**, selecciona:
@@ -11,7 +26,7 @@ Insurance Claims Platform, escenario ficticio para formación. Baseline **P00 va
 3. Espera la inicialización completa: **5-20 minutos** la primera vez (descarga de Oracle y compilación). No cierres la pestaña durante el proceso; si la cierras, la inicialización continúa en segundo plano.
 4. Al terminar verás el editor de VS Code en el navegador. No necesitas instalar VS Code, .NET ni Oracle en tu ordenador.
 
-> Las contraseñas de laboratorio se generan de forma aleatoria para tu Codespace (`.devcontainer/.env`, ignorado por Git). Nunca uses credenciales reales ni envíes secretos a Copilot.
+> Las contraseñas de laboratorio se generan de forma aleatoria para tu entorno (`.devcontainer/.env`, ignorado por Git). Nunca uses credenciales reales ni envíes secretos a Copilot.
 
 ## 2. Validación inicial (una vez, tras la creación)
 
@@ -29,7 +44,7 @@ Antes del laboratorio P08: `bash scripts/install-cli.sh` (Copilot CLI).
 
 ## 3. Detener y reanudar
 
-- **Detener**: abre [Tus Codespaces](https://github.com/codespaces) y selecciona *Stop codespace* en el menú del entorno. Cerrar la pestaña no garantiza una detención inmediata. El Codespace queda detenido (no consume horas) y **conserva tus cambios**.
+- **Detener**: abre [Tus Codespaces](https://github.com/codespaces) y selecciona *Stop codespace* en el menú del entorno. Cerrar la pestaña no garantiza una detención inmediata. El Codespace queda detenido (no consume horas de computación; el almacenamiento sigue contando para la cuota) y **conserva tus cambios**.
 - **Reanudar**: vuelve a **`< > Code` → Codespaces** y abre tu Codespace.
 
 ### ⚠️ Oracle no disponible tras reanudar (ORA-50201 u ORA-12514)
@@ -42,7 +57,7 @@ Es **normal** durante los primeros 2-4 minutos: la base de datos Oracle del cont
 
 ## 4. Buenas prácticas
 
-- **Guarda y empuja tu trabajo antes de eliminar un Codespace**: *no elimines nunca un Codespace con trabajo sin guardar*. Push de tus cambios antes de borrar nada (los ficheros no empujados se perderían).
+- **Guarda el trabajo antes de eliminar un Codespace**: publica los cambios en tu fork autorizado o conserva una copia autorizada de todos los archivos modificados y nuevos. No elimines nunca un Codespace con trabajo sin guardar. Los datos de Oracle no se conservan mediante un push de Git.
 - Si tu cuenta personal dispone de 120 core-hours mensuales sin consumir, equivalen a unas **30 horas** con 4 cores. Comprueba tu cuota, almacenamiento y políticas antes de empezar. Detén el Codespace cuando no lo uses.
 - Mantén **un solo Codespace activo** para este curso. Los límites de concurrencia y cuotas dependen de la cuenta y sus políticas.
 - No publiques puertos de Oracle; no despliegues esta aplicación en producción.
@@ -53,7 +68,7 @@ Es **normal** durante los primeros 2-4 minutos: la base de datos Oracle del cont
 
 ## Recorrido del curso
 
-P00 entorno · P01 completaciones · P02 chat · P03 generación · P04 refactor · P05 testing · P06 seguridad · P07 agentes · P08 CLI · P09 personalización. Solo P00 está disponible en esta edición; los siguientes se publicarán progresivamente.
+P00 entorno · P01 completaciones · P02 chat · P03 generación · P04 refactor · P05 testing · P06 seguridad · P07 agentes · P08 CLI · P09 personalización. Los laboratorios se publicarán progresivamente siguiendo las instrucciones del instructor.
 
 ## Documentación
 
