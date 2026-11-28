@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/Insurance.Application/Insurance.Application.csproj" />
+  <Project Path="src/Insurance.Infrastructure/Insurance.Infrastructure.csproj" />
+  <Project Path="src/Insurance.Api/Insurance.Api.csproj" />
+  <Project Path="tools/Insurance.DbTool/Insurance.DbTool.csproj" />
+  <Project Path="tests/Insurance.Tests/Insurance.Tests.csproj" />
+</Solution>

@@ -1,0 +1,25 @@
+services:
+  workspace:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: sleep infinity
+    volumes:
+      - ..:/workspaces/github-copilot-dotnet-oracle-labs:cached
+    env_file: .env
+    environment:
+      LAB_DB_HOST: oracle
+      LAB_DB_PORT: "1521"
+      LAB_DB_SERVICE: FREEPDB1
+      LAB_DB_USER: CLAIMS_APP
+      ASPNETCORE_URLS: http://0.0.0.0:8080
+    depends_on:
+      - oracle
+  oracle:
+    image: container-registry.oracle.com/database/free:latest-lite
+    env_file: .env
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+    # No published ports. Only the isolated Compose network.
+volumes:
+  oracle-data:

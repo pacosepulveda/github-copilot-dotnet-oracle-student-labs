@@ -1,0 +1,7 @@
+**/bin/
+**/obj/
+.devcontainer/.env
+.env
+.local/
+TestResults/
+*.user
