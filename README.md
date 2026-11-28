@@ -29,7 +29,7 @@ Antes del laboratorio P08: `bash scripts/install-cli.sh` (Copilot CLI).
 
 ## 3. Detener y reanudar
 
-- **Detener**: cierra la pestaña o VS Code → Command Palette → *Codespaces: Stop Codespace*. El Codespace queda detenido (no consume horas) y **conserva tus cambios**.
+- **Detener**: abre [Tus Codespaces](https://github.com/codespaces) y selecciona *Stop codespace* en el menú del entorno. Cerrar la pestaña no garantiza una detención inmediata. El Codespace queda detenido (no consume horas) y **conserva tus cambios**.
 - **Reanudar**: vuelve a **`< > Code` → Codespaces** y abre tu Codespace.
 
 ### ⚠️ Oracle no disponible tras reanudar (ORA-50201 u ORA-12514)
@@ -38,18 +38,18 @@ Es **normal** durante los primeros 2-4 minutos: la base de datos Oracle del cont
 
 1. Espera **3 minutos** sin hacer nada.
 2. Comprueba con: `bash scripts/doctor.sh` (debe terminar en `Oracle OK: PKG_CLAIMS valid; policy 101 total = 1500.`).
-3. Si tras 5 minutos sigue fallando: Command Palette → *Codespaces: Rebuild Container* (esto reejecuta la inicialización; los ficheros de tu workspace **no** se pierden, pero los datos de práctica que hayas creado en la BD vuelven al estado semilla).
+3. Si tras unos 5 minutos sigue fallando, consulta al instructor antes de utilizar *Codespaces: Rebuild Container*. La reconstrucción puede reejecutar la inicialización y alterar datos de práctica. Guarda el trabajo antes de reconstruir.
 
 ## 4. Buenas prácticas
 
 - **Guarda y empuja tu trabajo antes de eliminar un Codespace**: *no elimines nunca un Codespace con trabajo sin guardar*. Push de tus cambios antes de borrar nada (los ficheros no empujados se perderían).
-- La cuota gratuita incluye 120 core-hours/mes: con la máquina de 4 cores son unas **30 horas** de laboratorio. Detén el Codespace cuando no lo uses.
-- Máximo **2 Codespaces simultáneos** por cuenta de GitHub.
+- Si tu cuenta personal dispone de 120 core-hours mensuales sin consumir, equivalen a unas **30 horas** con 4 cores. Comprueba tu cuota, almacenamiento y políticas antes de empezar. Detén el Codespace cuando no lo uses.
+- Mantén **un solo Codespace activo** para este curso. Los límites de concurrencia y cuotas dependen de la cuenta y sus políticas.
 - No publiques puertos de Oracle; no despliegues esta aplicación en producción.
 
 ## 5. Guía de instalación de Codespaces y VS Code
 
-<!-- GUÍA DE INSTALACIÓN PENDIENTE: se incorporará aquí el documento Markdown oficial proporcionado por el instructor. -->
+[**Guía completa de preparación del entorno (P00)**](docs/setup-guide.md): Codespaces, VS Code local con Docker y VS Code Remote SSH, validación, autenticación, guardado del trabajo y recuperación de incidencias.
 
 ## Recorrido del curso
 
