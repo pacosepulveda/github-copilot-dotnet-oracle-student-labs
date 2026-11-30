@@ -1,4 +1,5 @@
 using Insurance.Application;
+using Insurance.Api;
 using Insurance.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,4 +23,9 @@ app.MapGet("/claims/{id:long}", async (long id, IClaimsRepository repo, Cancella
     return result is null ? Results.NotFound() : Results.Ok(result);
 });
 app.MapGet("/claims", async (IClaimsRepository repo, CancellationToken ct) => Results.Ok(await repo.ListClaimsAsync(ct)));
+app.MapPost("/claims", ClaimRegistrationEndpoint.RegisterAsync)
+    .Produces<Claim>(201)
+    .Produces(400)
+    .Produces(404)
+    .ProducesProblem(500);
 app.Run();

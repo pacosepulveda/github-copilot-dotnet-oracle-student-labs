@@ -51,6 +51,40 @@ public sealed class OracleClaimsRepository(string connectionString) : IClaimsRep
         return claims;
     }
 
+    public async Task<Claim> CreateClaimAsync(long policyId, DateTime incidentDate, decimal amount, string description, CancellationToken ct)
+    {
+        await using var conn = new OracleConnection(connectionString);
+        await conn.OpenAsync(ct);
+        using var tx = conn.BeginTransaction();
+        long id;
+        await using (var next = conn.CreateCommand())
+        {
+            next.Transaction = tx;
+            next.CommandText = "SELECT claims_seq.NEXTVAL FROM dual";
+            await using var reader = await next.ExecuteReaderAsync(ct);
+            if (!await reader.ReadAsync(ct)) throw new InvalidOperationException("Claim sequence unavailable.");
+            id = reader.GetInt64(0);
+        }
+        var now = DateTime.UtcNow;
+        var reportedAt = new DateTime(now.Ticks - now.Ticks % TimeSpan.TicksPerSecond, DateTimeKind.Utc);
+        await using var cmd = conn.CreateCommand();
+        cmd.Transaction = tx;
+        cmd.BindByName = true;
+        cmd.CommandText = """
+            INSERT INTO claims (id, policy_id, incident_date, reported_at, amount, status, description)
+            VALUES (:id, :policy_id, :incident_date, :reported_at, :amount, 'OPEN', :description)
+            """;
+        cmd.Parameters.Add("id", OracleDbType.Int64).Value = id;
+        cmd.Parameters.Add("policy_id", OracleDbType.Int64).Value = policyId;
+        cmd.Parameters.Add("incident_date", OracleDbType.Date).Value = incidentDate.Date;
+        cmd.Parameters.Add("reported_at", OracleDbType.Date).Value = reportedAt;
+        cmd.Parameters.Add("amount", OracleDbType.Decimal).Value = amount;
+        cmd.Parameters.Add("description", OracleDbType.Varchar2).Value = description;
+        await cmd.ExecuteNonQueryAsync(ct);
+        await tx.CommitAsync(ct);
+        return new Claim(id, policyId, incidentDate.Date, reportedAt, amount, "OPEN", description);
+    }
+
     private static Claim ReadClaim(DbDataReader r) => new(r.GetInt64(0), r.GetInt64(1), r.GetDateTime(2), r.GetDateTime(3), r.GetDecimal(4), r.GetString(5), r.GetString(6));
 }
 

@@ -71,7 +71,7 @@ try
             "QUOTA 100M ON CLAIMS_DATA";
         try { await cmd.ExecuteNonQueryAsync(); }
         catch (OracleException ex) when (ex.Number == 1920) { /* existing lab user */ }
-        cmd.CommandText = $"GRANT CREATE SESSION, CREATE TABLE, CREATE PROCEDURE TO {user}";
+        cmd.CommandText = $"GRANT CREATE SESSION, CREATE TABLE, CREATE PROCEDURE, CREATE SEQUENCE TO {user}";
         await cmd.ExecuteNonQueryAsync();
         await admin.CloseAsync();
         await using var conn = new OracleConnection(LabConnection.FromEnvironment());

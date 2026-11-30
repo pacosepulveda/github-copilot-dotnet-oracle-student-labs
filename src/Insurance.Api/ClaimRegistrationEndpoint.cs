@@ -1,0 +1,53 @@
+using Insurance.Application;
+using System.Text;
+
+namespace Insurance.Api;
+
+public sealed record RegisterClaimRequest(long PolicyId, DateTime IncidentDate, decimal Amount, string? Description);
+
+public static class ClaimRegistrationEndpoint
+{
+    public static async Task<IResult> RegisterAsync(RegisterClaimRequest request, IClaimsRepository repo,
+        ILoggerFactory loggerFactory, CancellationToken ct)
+    {
+        if (request.PolicyId <= 0 || request.IncidentDate == default ||
+            request.Amount <= 0 || request.Amount > 9999999999.99m ||
+            decimal.Round(request.Amount, 2) != request.Amount ||
+            string.IsNullOrWhiteSpace(request.Description) ||
+            Encoding.UTF8.GetByteCount(request.Description.Trim()) > 200)
+        {
+            // TODO P01: invalid input must return HTTP 400 with a safe message.
+            return Results.StatusCode(501);
+        }
+
+        try
+        {
+            var policy = await repo.FindPolicyAsync(request.PolicyId, ct);
+            if (policy is null)
+            {
+                // TODO P01: a missing policy must return HTTP 404.
+                return Results.StatusCode(501);
+            }
+
+            // TODO P01: use your completed ClaimValidationService method here.
+            if (!CoverageRules.IsCovered(policy, request.IncidentDate))
+            {
+                // TODO P01: a claim outside active coverage must return HTTP 400.
+                return Results.StatusCode(501);
+            }
+
+            var claim = await repo.CreateClaimAsync(request.PolicyId, request.IncidentDate,
+                request.Amount, request.Description.Trim(), ct);
+
+            // TODO P01: return HTTP 201 with the claim and Location /claims/{id}.
+            return Results.StatusCode(501);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            loggerFactory.CreateLogger("ClaimRegistration").LogError(
+                "Claim registration failed: {ErrorType}", ex.GetType().Name);
+            // TODO P01: return generic HTTP 500 Problem Details, never exception details.
+            return Results.StatusCode(501);
+        }
+    }
+}
