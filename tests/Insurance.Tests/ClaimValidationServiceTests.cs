@@ -18,14 +18,14 @@ public class ClaimValidationServiceTests
     public void RegistrationFollowsCoverageAndAmountRules(
         int year, int month, int day, int amount, bool expected)
     {
-        Assert.Equal(expected, ClaimValidationService.CanRegister(
+        Assert.Equal(expected, ClaimValidationService.CanRegisterClaim(
             Sample, new DateTime(year, month, day), amount));
     }
 
     [Fact]
     public void SuspendedPolicyCannotRegisterClaim()
     {
-        Assert.False(ClaimValidationService.CanRegister(
+        Assert.False(ClaimValidationService.CanRegisterClaim(
             Sample with { Status = "SUSPENDED" }, new DateTime(2026, 3, 1), 100m));
     }
 }

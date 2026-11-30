@@ -74,6 +74,7 @@ P00 entorno · P01 completaciones · P02 chat · P03 generación · P04 refactor
 
 - [P00: guía del alumno](labs/P00/README.md)
 - [P01: completaciones y NES](labs/P01/README.md)
+- [P02: Chat y gestión del contexto](labs/P02/README.md)
 - [Estándares de ingeniería](docs/team-standards.md)
 - [Checklist de entrega objetivo](docs/release-gate.md)
 - [Arquitectura](docs/architecture.md)

@@ -16,8 +16,9 @@ public static class ClaimRegistrationEndpoint
             string.IsNullOrWhiteSpace(request.Description) ||
             Encoding.UTF8.GetByteCount(request.Description.Trim()) > 200)
         {
-            // TODO P01: invalid input must return HTTP 400 with a safe message.
-            return Results.StatusCode(501);
+            // Return a BadRequest response with a message explaining
+            // that the claim request contains invalid data.
+            return Results.BadRequest("Invalid claim registration request.");
         }
 
         try
@@ -26,28 +27,28 @@ public static class ClaimRegistrationEndpoint
             if (policy is null)
             {
                 // TODO P01: a missing policy must return HTTP 404.
-                return Results.StatusCode(501);
+                return Results.NotFound();
             }
 
             // TODO P01: use your completed ClaimValidationService method here.
-            if (!CoverageRules.IsCovered(policy, request.IncidentDate))
+            if (!ClaimValidationService.CanRegisterClaim(policy, request.IncidentDate, request.Amount))
             {
                 // TODO P01: a claim outside active coverage must return HTTP 400.
-                return Results.StatusCode(501);
+                return Results.BadRequest("Claim is outside active coverage.");
             }
 
             var claim = await repo.CreateClaimAsync(request.PolicyId, request.IncidentDate,
                 request.Amount, request.Description.Trim(), ct);
 
             // TODO P01: return HTTP 201 with the claim and Location /claims/{id}.
-            return Results.StatusCode(501);
+            return Results.Created($"/claims/{claim.Id}", claim);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             loggerFactory.CreateLogger("ClaimRegistration").LogError(
                 "Claim registration failed: {ErrorType}", ex.GetType().Name);
             // TODO P01: return generic HTTP 500 Problem Details, never exception details.
-            return Results.StatusCode(501);
+            return Results.Problem("An unexpected error occurred.", statusCode: 500);
         }
     }
 }
