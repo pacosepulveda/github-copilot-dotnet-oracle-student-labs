@@ -39,15 +39,52 @@ public sealed class OracleClaimsRepository(string connectionString) : IClaimsRep
         return await r.ReadAsync(ct) ? ReadClaim(r) : null;
     }
 
-    public async Task<IReadOnlyList<Claim>> ListClaimsAsync(CancellationToken ct)
+        public async Task<IReadOnlyList<Claim>> ListClaimsAsync(string? status, long? policyId, CancellationToken ct)
     {
         await using var conn = new OracleConnection(connectionString);
         await conn.OpenAsync(ct);
+
         await using var cmd = conn.CreateCommand();
-        cmd.CommandText = "SELECT id, policy_id, incident_date, reported_at, amount, status, description FROM claims ORDER BY id";
+        cmd.BindByName = true;
+
+        var sql = """
+            SELECT id, policy_id, incident_date, reported_at, amount, status, description
+            FROM claims
+            WHERE 1 = 1
+            """;
+
+        if (status is not null)
+        {
+            sql += """
+
+                  AND status = :status
+                """;
+            cmd.Parameters.Add("status", OracleDbType.Varchar2).Value = status;
+        }
+
+        if (policyId.HasValue)
+        {
+            sql += """
+
+                  AND policy_id = :policy_id
+                """;
+            cmd.Parameters.Add("policy_id", OracleDbType.Int64).Value = policyId.Value;
+        }
+
+        sql += """
+
+            ORDER BY id
+            """;
+
+        cmd.CommandText = sql;
+
         await using var r = await cmd.ExecuteReaderAsync(ct);
         var claims = new List<Claim>();
-        while (await r.ReadAsync(ct)) claims.Add(ReadClaim(r));
+        while (await r.ReadAsync(ct))
+        {
+            claims.Add(ReadClaim(r));
+        }
+
         return claims;
     }
 

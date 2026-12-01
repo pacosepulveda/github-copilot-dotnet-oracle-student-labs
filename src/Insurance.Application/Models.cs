@@ -6,7 +6,7 @@ public interface IClaimsRepository
 {
     Task<Policy?> FindPolicyAsync(long id, CancellationToken ct);
     Task<Claim?> FindClaimAsync(long id, CancellationToken ct);
-    Task<IReadOnlyList<Claim>> ListClaimsAsync(CancellationToken ct);
+    Task<IReadOnlyList<Claim>> ListClaimsAsync(string? status, long? policyId, CancellationToken ct);
     Task<Claim> CreateClaimAsync(long policyId, DateTime incidentDate, decimal amount, string description, CancellationToken ct);
     Task<bool> IsHealthyAsync(CancellationToken ct);
 }

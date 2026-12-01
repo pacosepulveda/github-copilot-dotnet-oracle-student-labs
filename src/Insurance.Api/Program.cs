@@ -22,7 +22,9 @@ app.MapGet("/claims/{id:long}", async (long id, IClaimsRepository repo, Cancella
     var result = await repo.FindClaimAsync(id, ct);
     return result is null ? Results.NotFound() : Results.Ok(result);
 });
-app.MapGet("/claims", async (IClaimsRepository repo, CancellationToken ct) => Results.Ok(await repo.ListClaimsAsync(ct)));
+app.MapGet("/claims", ClaimListEndpoint.ListAsync)
+    .Produces<IReadOnlyList<Claim>>(200)
+    .Produces(400);
 app.MapPost("/claims", ClaimRegistrationEndpoint.RegisterAsync)
     .Produces<Claim>(201)
     .Produces(400)
