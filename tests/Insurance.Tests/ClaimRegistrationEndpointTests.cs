@@ -98,5 +98,6 @@ public class ClaimRegistrationEndpointTests
         public Task<Claim?> FindClaimAsync(long id, CancellationToken ct) => throw new NotSupportedException();
         public Task<IReadOnlyList<Claim>> ListClaimsAsync(string? status, long? policyId, CancellationToken ct) => throw new NotSupportedException();
         public Task<bool> IsHealthyAsync(CancellationToken ct) => throw new NotSupportedException();
+        public Task<ClaimsSummary?> GetClaimsSummaryAsync(long policyId, CancellationToken ct) => throw new NotSupportedException();
     }
 }

@@ -2,7 +2,7 @@
 
 ## Punto de partida
 
-La rama `main` contiene la solución común de P02, no la solución de P03. Sigue las instrucciones del instructor para actualizar el entorno. Detén la API anterior con Ctrl+C. Conserva tu trabajo si lo necesitas en una rama o stash antes de recuperar el checkpoint. No borres volúmenes Oracle ni reconstruyas el contenedor para actualizar el código.
+Para realizar P03 desde cero, usa el checkpoint P02 indicado por el instructor. La rama `main` incluye ahora la solución de referencia P03 y el material inicial P04. Sigue las instrucciones del instructor para actualizar el entorno. Detén la API anterior con Ctrl+C. Conserva tu trabajo si lo necesitas en una rama o stash antes de recuperar el checkpoint. No borres volúmenes Oracle ni reconstruyas el contenedor para actualizar el código.
 
 Comprueba `git status --short`, la rama y el remoto. Una vez en el checkpoint, ejecuta:
 
@@ -12,7 +12,7 @@ bash scripts/sql.sh database/validation/p00.sql
 bash scripts/smoke.sh
 ```
 
-En el checkpoint común se esperan 30 pruebas correctas y Smoke PASS. Si el entorno es recién creado y Oracle no se ha inicializado, consulta al instructor antes de ejecutar `dotnet run --project tools/Insurance.DbTool -- init`. No lo uses como reset general de datos.
+En el checkpoint de entrada P03 (P02 resuelta) se esperan 30 pruebas correctas y Smoke PASS. Si el entorno es recién creado y Oracle no se ha inicializado, consulta al instructor antes de ejecutar `dotnet run --project tools/Insurance.DbTool -- init`. No lo uses como reset general de datos.
 
 ## Escenario y contrato
 
@@ -35,3 +35,7 @@ Implementar `GET /policies/{id}/claims/summary` en la aplicación existente. Es 
 5. **Verificación.** Comprueba HTTP y OpenAPI en una API local (puerto privado 8080), ejecuta smoke, revisa el diff y conserva el trabajo local. Un mensaje de Copilot no sustituye la evidencia de ejecución.
 
 Usa Ask, no Agent ni Plan. Sigue los prompts del instructor. Apply in Editor es opcional: copia únicamente los fragmentos necesarios o utiliza Insert at Cursor si corresponde. No aceptes cambios fuera del alcance, no añadas paquetes ni cambies el esquema o los datos del curso. No compartas secretos. Se evalúa el comportamiento, no la igualdad textual del código generado.
+
+## Validación de la referencia publicada
+
+Con la API local en ejecución y los datos semilla originales: `node scripts/validate-p03.mjs` (cinco casos). El script `scripts/validate-p03.py` es una alternativa si Python funciona. El fixture `bash scripts/sql.sh database/validation/p03-synthetic.sql` es de solo lectura y no requiere Python.

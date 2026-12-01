@@ -68,7 +68,7 @@ Es **normal** durante los primeros 2-4 minutos: la base de datos Oracle del cont
 
 ## Recorrido del curso
 
-P00 entorno · P01 completaciones · P02 chat · P03 generación · P04 refactor · P05 testing · P06 seguridad · P07 agentes · P08 CLI · P09 personalización. Los laboratorios se publicarán progresivamente siguiendo las instrucciones del instructor.
+P00 entorno · P01 completaciones · P02 chat · P03 generación · P04 refactor · P05 testing · P06 seguridad · P07 agentes · P08 CLI · P09 personalización. Los laboratorios se publicarán progresivamente siguiendo las instrucciones del instructor. La versión actual incluye la solución de referencia de P03 y el material inicial de P04.
 
 ## Documentación
 
@@ -76,8 +76,15 @@ P00 entorno · P01 completaciones · P02 chat · P03 generación · P04 refactor
 - [P01: completaciones y NES](labs/P01/README.md)
 - [P02: Chat y gestión del contexto](labs/P02/README.md)
 - [P03: Generación, documentación y validación de API y PL/SQL](labs/P03/README.md)
+- [P04: Refactorización y modernización sin regresiones](labs/P04/README.md)
 - [Estándares de ingeniería](docs/team-standards.md)
 - [Checklist de entrega objetivo](docs/release-gate.md)
 - [Arquitectura](docs/architecture.md)
 
 Contenido exclusivamente didáctico con datos ficticios: no hay soluciones privadas ni datos de clientes reales. No desplegar en producción.
+
+## Referencia P03: resumen por póliza
+
+`GET /policies/{id}/claims/summary` devuelve `policyId`, `claimCount`, `totalAmount` y `byStatus`. Una póliza existente sin siniestros devuelve 200 con ceros y objeto vacío; una inexistente devuelve 404 sin cuerpo. La agregación se realiza en Oracle mediante SQL parametrizado desde el repositorio de infraestructura, no mediante la función independiente `pkg_claims.total_amount`.
+
+Con la API local activa y datos semilla de referencia, ejecuta `node scripts/validate-p03.mjs` para comprobar los cinco casos. También está disponible el script Python original si el intérprete funciona. Consulta [P03](labs/P03/README.md) para el contrato completo.

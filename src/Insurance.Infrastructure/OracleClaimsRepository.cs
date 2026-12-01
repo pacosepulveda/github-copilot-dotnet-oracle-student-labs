@@ -39,7 +39,7 @@ public sealed class OracleClaimsRepository(string connectionString) : IClaimsRep
         return await r.ReadAsync(ct) ? ReadClaim(r) : null;
     }
 
-        public async Task<IReadOnlyList<Claim>> ListClaimsAsync(string? status, long? policyId, CancellationToken ct)
+    public async Task<IReadOnlyList<Claim>> ListClaimsAsync(string? status, long? policyId, CancellationToken ct)
     {
         await using var conn = new OracleConnection(connectionString);
         await conn.OpenAsync(ct);
@@ -120,6 +120,58 @@ public sealed class OracleClaimsRepository(string connectionString) : IClaimsRep
         await cmd.ExecuteNonQueryAsync(ct);
         await tx.CommitAsync(ct);
         return new Claim(id, policyId, incidentDate.Date, reportedAt, amount, "OPEN", description);
+    }
+
+    public async Task<ClaimsSummary?> GetClaimsSummaryAsync(long policyId, CancellationToken ct)
+    {
+        await using var conn = new OracleConnection(connectionString);
+        await conn.OpenAsync(ct);
+
+        // Query 1: Verify policy existence
+        object? policyExists;
+        await using (var checkCmd = conn.CreateCommand())
+        {
+            checkCmd.BindByName = true;
+            checkCmd.CommandText = "SELECT 1 FROM policies WHERE id = :policy_id";
+            checkCmd.Parameters.Add("policy_id", OracleDbType.Int64).Value = policyId;
+            policyExists = await checkCmd.ExecuteScalarAsync(ct);
+        }
+
+        if (policyExists == null)
+        {
+            return null;
+        }
+
+        // Query 2: Aggregate claims by status
+        await using var aggCmd = conn.CreateCommand();
+        aggCmd.BindByName = true;
+        aggCmd.CommandText = """
+            SELECT status, COUNT(*) as count_per_status, SUM(amount) as total_per_status
+            FROM claims
+            WHERE policy_id = :policy_id
+            GROUP BY status
+            ORDER BY status
+            """;
+        aggCmd.Parameters.Add("policy_id", OracleDbType.Int64).Value = policyId;
+
+        await using var aggReader = await aggCmd.ExecuteReaderAsync(ct);
+
+        var byStatus = new Dictionary<string, int>();
+        int totalClaimCount = 0;
+        decimal totalAmount = 0m;
+
+        while (await aggReader.ReadAsync(ct))
+        {
+            string status = aggReader.GetString(0);
+            int countPerStatus = Convert.ToInt32(aggReader.GetInt64(1));
+            decimal amountPerStatus = aggReader.GetDecimal(2);
+
+            byStatus[status] = countPerStatus;
+            totalClaimCount += countPerStatus;
+            totalAmount += amountPerStatus;
+        }
+
+        return new ClaimsSummary(policyId, totalClaimCount, totalAmount, byStatus);
     }
 
     private static Claim ReadClaim(DbDataReader r) => new(r.GetInt64(0), r.GetInt64(1), r.GetDateTime(2), r.GetDateTime(3), r.GetDecimal(4), r.GetString(5), r.GetString(6));

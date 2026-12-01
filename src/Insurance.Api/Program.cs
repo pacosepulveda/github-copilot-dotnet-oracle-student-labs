@@ -30,4 +30,7 @@ app.MapPost("/claims", ClaimRegistrationEndpoint.RegisterAsync)
     .Produces(400)
     .Produces(404)
     .ProducesProblem(500);
+app.MapGet("/policies/{id:long}/claims/summary", ClaimSummaryEndpoint.GetAsync)
+    .Produces<ClaimsSummary>(200)
+    .Produces(404);
 app.Run();

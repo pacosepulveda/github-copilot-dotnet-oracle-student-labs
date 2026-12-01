@@ -184,5 +184,6 @@ public class ClaimListEndpointTests
         public Task<Claim?> FindClaimAsync(long id, CancellationToken ct) => throw new NotSupportedException();
         public Task<Claim> CreateClaimAsync(long policyId, DateTime incidentDate, decimal amount, string description, CancellationToken ct) => throw new NotSupportedException();
         public Task<bool> IsHealthyAsync(CancellationToken ct) => throw new NotSupportedException();
+        public Task<ClaimsSummary?> GetClaimsSummaryAsync(long policyId, CancellationToken ct) => throw new NotSupportedException();
     }
 }
