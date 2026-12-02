@@ -5,6 +5,16 @@ using Insurance.Infrastructure;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IClaimsRepository>(_ => new OracleClaimsRepository(LabConnection.FromEnvironment()));
+var p07Lab = builder.Environment.IsEnvironment("P07Lab");
+if (p07Lab)
+{
+    if (Environment.GetEnvironmentVariable("P07_LAB_ENABLED") != "1")
+        throw new InvalidOperationException("P07Lab requires explicit local opt-in.");
+    builder.WebHost.ConfigureKestrel(options => options.ListenLocalhost(18087));
+    builder.Services.AddSingleton<ClaimStatusService>();
+    builder.Services.AddSingleton<IClaimStatusRepository>(services =>
+        (IClaimStatusRepository)services.GetRequiredService<IClaimsRepository>());
+}
 // P06: explicit, loopback-only teaching mode. Never expose or forward its port.
 var p06Lab = builder.Environment.IsEnvironment("P06Lab");
 if (p06Lab)
@@ -17,6 +27,31 @@ if (p06Lab)
     builder.Services.AddSingleton(_ => new P06ClaimsQuery(LabConnection.FromEnvironment()));
 }
 var app = builder.Build();
+if (p07Lab)
+{
+    app.MapGet("/health", async (IClaimsRepository repo, CancellationToken ct) =>
+    {
+        try
+        {
+            return await repo.IsHealthyAsync(ct)
+                ? Results.Ok(new { status = "healthy", database = "oracle", mode = "P07Lab" })
+                : Results.StatusCode(503);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            return Results.StatusCode(503);
+        }
+    });
+    app.MapPatch("/claims/{id:long}/status", ClaimStatusEndpoint.UpdateAsync)
+        .Produces(204)
+        .Produces(400)
+        .Produces(401)
+        .Produces(404)
+        .Produces(409)
+        .ProducesProblem(500);
+    app.Run();
+    return;
+}
 if (p06Lab)
 {
     app.MapGet("/health", async (IClaimsRepository repo, CancellationToken ct) =>

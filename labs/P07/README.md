@@ -1,6 +1,6 @@
 # P07 — Planificar y supervisar una funcionalidad multiarchivo
 
-Duración docente: 80 minutos. La entrada común contiene la solución de P06 y el material inicial de P07. Recupera el checkpoint público indicado por el instructor, conservando el trabajo anterior si lo necesitas. No es necesario aplicar parches. Solo datos sintéticos y una base Oracle propia. No reconstruyas el contenedor, no ejecutes init ni cambies privilegios. No publiques ni reenvíes el puerto del laboratorio.
+Duración docente: 80 minutos. El checkpoint inicial de P07 es 88a8efdd902fcbb65bdce3ec7eebb84cfc082ddf. La rama main contiene ahora la solución P07 y el material inicial P08. Para repetir P07 utiliza el checkpoint inicial indicado. Recupera el checkpoint público indicado por el instructor, conservando el trabajo anterior si lo necesitas. No es necesario aplicar parches. Solo datos sintéticos y una base Oracle propia. No reconstruyas el contenedor, no ejecutes init ni cambies privilegios. No publiques ni reenvíes el puerto del laboratorio.
 
 ## Petición de negocio
 

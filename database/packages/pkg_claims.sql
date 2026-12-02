@@ -9,6 +9,13 @@ CREATE OR REPLACE PACKAGE pkg_claims AS
     p_to_date IN DATE,
     p_claim_count OUT NUMBER,
     p_total_amount OUT NUMBER);
+  PROCEDURE transition_status(
+    p_claim_id IN NUMBER,
+    p_customer_ref IN VARCHAR2,
+    p_expected_status IN VARCHAR2,
+    p_new_status IN VARCHAR2,
+    p_reason IN VARCHAR2,
+    p_outcome OUT VARCHAR2);
 -- Function: pkg_claims.total_amount
 -- Purpose: Calculates the total amount of all claims associated with a specified policy.
 -- Parameter p_policy_id (NUMBER): The policy identifier to aggregate claims for.
@@ -54,4 +61,54 @@ CREATE OR REPLACE PACKAGE BODY pkg_claims AS
     SELECT NVL(SUM(amount), 0) INTO v_total FROM claims WHERE policy_id = p_policy_id;
     RETURN v_total;
   END total_amount;
+
+  PROCEDURE transition_status(
+    p_claim_id IN NUMBER,
+    p_customer_ref IN VARCHAR2,
+    p_expected_status IN VARCHAR2,
+    p_new_status IN VARCHAR2,
+    p_reason IN VARCHAR2,
+    p_outcome OUT VARCHAR2
+  ) IS
+    v_current_status claims.status%TYPE;
+    v_customer_ref policies.customer_ref%TYPE;
+  BEGIN
+    BEGIN
+      SELECT c.status, p.customer_ref
+        INTO v_current_status, v_customer_ref
+        FROM claims c
+        JOIN policies p ON p.id = c.policy_id
+       WHERE c.id = p_claim_id
+       FOR UPDATE OF c.status, p.customer_ref;
+    EXCEPTION
+      WHEN NO_DATA_FOUND THEN
+        p_outcome := 'NOT_FOUND_OR_NOT_OWNED';
+        RETURN;
+    END;
+
+    IF v_customer_ref <> p_customer_ref THEN
+      p_outcome := 'NOT_FOUND_OR_NOT_OWNED';
+      RETURN;
+    END IF;
+
+    IF v_current_status <> p_expected_status THEN
+      p_outcome := 'STATUS_CONFLICT';
+      RETURN;
+    END IF;
+
+    UPDATE claims
+       SET status = p_new_status
+     WHERE id = p_claim_id
+       AND status = p_expected_status;
+
+    IF SQL%ROWCOUNT <> 1 THEN
+      p_outcome := 'STATUS_CONFLICT';
+      RETURN;
+    END IF;
+
+    INSERT INTO claim_audit (claim_id, old_status, new_status, reason)
+    VALUES (p_claim_id, p_expected_status, p_new_status, p_reason);
+
+    p_outcome := 'UPDATED';
+  END transition_status;
 END pkg_claims;

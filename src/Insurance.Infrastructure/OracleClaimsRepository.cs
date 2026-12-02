@@ -1,10 +1,11 @@
 using Insurance.Application;
 using Oracle.ManagedDataAccess.Client;
+using System.Data;
 using System.Data.Common;
 
 namespace Insurance.Infrastructure;
 
-public sealed class OracleClaimsRepository(string connectionString) : IClaimsRepository
+public sealed class OracleClaimsRepository(string connectionString) : IClaimsRepository, IClaimStatusRepository
 {
     public async Task<bool> IsHealthyAsync(CancellationToken ct)
     {
@@ -120,6 +121,67 @@ public sealed class OracleClaimsRepository(string connectionString) : IClaimsRep
         await cmd.ExecuteNonQueryAsync(ct);
         await tx.CommitAsync(ct);
         return new Claim(id, policyId, incidentDate.Date, reportedAt, amount, "OPEN", description);
+    }
+
+    public async Task<ClaimStatusWriteOutcome> TransitionStatusAsync(
+        long claimId,
+        string customerRef,
+        string expectedStatus,
+        string targetStatus,
+        string? reason,
+        CancellationToken ct)
+    {
+        await using var conn = new OracleConnection(connectionString);
+        await conn.OpenAsync(ct);
+        using var tx = conn.BeginTransaction();
+
+        try
+        {
+            await using var cmd = conn.CreateCommand();
+            cmd.Transaction = tx;
+            cmd.BindByName = true;
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.CommandText = "pkg_claims.transition_status";
+            cmd.Parameters.Add("p_claim_id", OracleDbType.Int64).Value = claimId;
+            cmd.Parameters.Add("p_customer_ref", OracleDbType.Varchar2).Value = customerRef;
+            cmd.Parameters.Add("p_expected_status", OracleDbType.Varchar2).Value = expectedStatus;
+            cmd.Parameters.Add("p_new_status", OracleDbType.Varchar2).Value = targetStatus;
+            cmd.Parameters.Add("p_reason", OracleDbType.Varchar2).Value = (object?)reason ?? DBNull.Value;
+            var outcomeParameter = cmd.Parameters.Add("p_outcome", OracleDbType.Varchar2, 32);
+            outcomeParameter.Direction = ParameterDirection.Output;
+
+            await cmd.ExecuteNonQueryAsync(ct);
+
+            var outcome = Convert.ToString(outcomeParameter.Value);
+            if (outcome == "UPDATED")
+            {
+                await tx.CommitAsync(ct);
+                return ClaimStatusWriteOutcome.Updated;
+            }
+
+            var writeOutcome = outcome switch
+            {
+                "NOT_FOUND_OR_NOT_OWNED" => ClaimStatusWriteOutcome.NotFoundOrNotOwned,
+                "STATUS_CONFLICT" => ClaimStatusWriteOutcome.StatusConflict,
+                _ => throw new InvalidOperationException("Unknown Oracle claim status outcome.")
+            };
+
+            await tx.RollbackAsync(ct);
+            return writeOutcome;
+        }
+        catch (Exception operationException)
+        {
+            try
+            {
+                await tx.RollbackAsync(CancellationToken.None);
+            }
+            catch (Exception rollbackException)
+            {
+                throw new AggregateException(operationException, rollbackException);
+            }
+
+            throw;
+        }
     }
 
     public async Task<ClaimsSummary?> GetClaimsSummaryAsync(long policyId, CancellationToken ct)

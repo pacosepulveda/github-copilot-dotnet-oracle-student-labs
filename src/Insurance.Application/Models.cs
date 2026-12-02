@@ -13,10 +13,33 @@ public interface IClaimsRepository
     Task<ClaimsSummary?> GetClaimsSummaryAsync(long policyId, CancellationToken ct);
 }
 
+public enum ClaimStatusWriteOutcome
+{
+    Updated,
+    NotFoundOrNotOwned,
+    StatusConflict
+}
+
+public interface IClaimStatusRepository
+{
+    Task<ClaimStatusWriteOutcome> TransitionStatusAsync(
+        long claimId,
+        string customerRef,
+        string expectedStatus,
+        string targetStatus,
+        string? reason,
+        CancellationToken ct);
+}
+
 public static class CoverageRules
 {
-    public static bool IsCovered(Policy policy, DateTime incidentDate) =>
-        policy.Status == "ACTIVE" &&
-        incidentDate.Date >= policy.ActiveFrom.Date &&
-        incidentDate.Date <= policy.ActiveTo.Date;
+    public static bool IsCovered(Policy policy, DateTime incidentDate)
+    {
+        bool isPolicyActive = policy.Status == "ACTIVE";
+        bool isIncidentDateWithinCoveragePeriod =
+            incidentDate.Date >= policy.ActiveFrom.Date &&
+            incidentDate.Date <= policy.ActiveTo.Date;
+
+        return isPolicyActive && isIncidentDateWithinCoveragePeriod;
+    }
 }
