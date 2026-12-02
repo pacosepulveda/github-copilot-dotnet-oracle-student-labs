@@ -1,0 +1,11 @@
+rules:
+  - id: p06-sql-interpolation
+    languages: [csharp]
+    severity: ERROR
+    message: "P06: interpolated search value in SQL; review parameter binding."
+    pattern-regex: '(?m)^\s*sql\s*\+=\s*\$"[^\r\n]*\{search\}[^\r\n]*"'
+  - id: p06-empty-catch
+    languages: [csharp]
+    severity: WARNING
+    message: "P06: empty catch block; review error handling."
+    pattern-regex: '(?s)\bcatch\s*(?:\([^)]*\))?\s*\{\s*\}'

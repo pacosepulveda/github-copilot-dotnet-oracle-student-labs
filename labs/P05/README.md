@@ -21,7 +21,7 @@ vigencia puede ser rechazada. Investigar con pruebas y evidencias.
 
 ## Preparación del checkpoint común
 
-La rama pública contiene la referencia de P04 y el material inicial de P05.
+El checkpoint inicial de P05 es 7c2e76d941fc7bc7a10fd4e08a217f0b18a54de4. La rama main contiene ahora la solución P05 y el material inicial P06. Para repetir P05 utiliza el checkpoint inicial indicado.
 Guarda el trabajo anterior si lo necesitas y recupera el checkpoint indicado
 por el instructor. No apliques parches ni reconstruyas el contenedor.
 

@@ -5,7 +5,37 @@ using Insurance.Infrastructure;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IClaimsRepository>(_ => new OracleClaimsRepository(LabConnection.FromEnvironment()));
+// P06: explicit, loopback-only teaching mode. Never expose or forward its port.
+var p06Lab = builder.Environment.IsEnvironment("P06Lab");
+if (p06Lab)
+{
+    if (Environment.GetEnvironmentVariable("P06_LAB_ENABLED") != "1")
+        throw new InvalidOperationException("P06Lab requires explicit local opt-in.");
+    builder.WebHost.ConfigureKestrel(options => options.ListenLocalhost(18086));
+    if (string.IsNullOrWhiteSpace(builder.Configuration["P06Lab:ExampleToken"]))
+        throw new InvalidOperationException("Missing P06 example configuration.");
+    builder.Services.AddSingleton(_ => new P06ClaimsQuery(LabConnection.FromEnvironment()));
+}
 var app = builder.Build();
+if (p06Lab)
+{
+    app.MapGet("/health", async (IClaimsRepository repo, CancellationToken ct) =>
+    {
+        try
+        {
+            return await repo.IsHealthyAsync(ct)
+                ? Results.Ok(new { status = "healthy", database = "oracle", mode = "P06Lab" })
+                : Results.StatusCode(503);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            return Results.StatusCode(503);
+        }
+    });
+    app.MapGet("/lab/p06/policies/{policyId:long}/claims", P06LabEndpoints.ListAsync);
+    app.Run();
+    return;
+}
 app.MapOpenApi();
 app.MapGet("/health", async (IClaimsRepository repo, CancellationToken ct) =>
 {
