@@ -1,0 +1,8 @@
+# Estándares de Insurance Claims Platform
+
+- Mantén la separación Api, Application e Infrastructure; conserva los contratos públicos.
+- Valida entradas, usa códigos HTTP coherentes, SQL parametrizado y no expongas secretos, datos sensibles ni excepciones internas.
+- Para cambios de código propone pruebas xUnit y verifica con `dotnet build Insurance.slnx` y `dotnet test tests/Insurance.Tests`. No ejecutes comandos si solo se solicita revisión.
+- Documenta contratos y limitaciones; no declares pruebas ejecutadas sin evidencia.
+- En revisiones de código, usa los apartados **Contrato**, **Seguridad**, **Pruebas** y **Evidencia**. Cita archivos y símbolos; distingue observaciones de inferencias.
+- No modifiques archivos ni ejecutes comandos sin petición expresa y autorización humana cuando corresponda.

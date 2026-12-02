@@ -68,7 +68,7 @@ Es **normal** durante los primeros 2-4 minutos: la base de datos Oracle del cont
 
 ## Recorrido del curso
 
-P00 entorno · P01 completaciones · P02 chat · P03 generación · P04 refactor · P05 testing · P06 seguridad · P07 agentes · P08 CLI · P09 personalización. Los laboratorios se publicarán progresivamente siguiendo las instrucciones del instructor. La versión actual incluye la solución de referencia de P07 y el material inicial de P08.
+P00 entorno · P01 completaciones · P02 chat · P03 generación · P04 refactor · P05 testing · P06 seguridad · P07 agentes · P08 CLI · P09 personalización. Los laboratorios se publicarán progresivamente siguiendo las instrucciones del instructor. La versión actual incluye la solución de referencia de P08 y el material inicial de P09.
 
 ## Documentación
 
@@ -81,6 +81,7 @@ P00 entorno · P01 completaciones · P02 chat · P03 generación · P04 refactor
 - [P06: Desarrollo seguro asistido por Copilot](labs/P06/README.md)
 - [P07: Planificación y supervisión de agentes](labs/P07/README.md)
 - [P08: Copilot CLI y automatización reproducible](labs/P08/README.md)
+- [P09: Personalización y extensibilidad](labs/P09/README.md)
 - [Estándares de ingeniería](docs/team-standards.md)
 - [Checklist de entrega objetivo](docs/release-gate.md)
 - [Arquitectura](docs/architecture.md)

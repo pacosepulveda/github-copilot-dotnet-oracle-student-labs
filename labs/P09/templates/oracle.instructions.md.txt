@@ -1,0 +1,11 @@
+---
+applyTo: "database/**/*.sql"
+---
+
+# Estándares Oracle SQL y PL/SQL
+
+- Usa parámetros enlazados en consultas desde la aplicación y evita SQL dinámico innecesario.
+- Revisa semántica de NULL, límites de fecha inclusivos/exclusivos y restricciones.
+- Explica límites de transacción, rollback y tratamiento de errores; no añadas COMMIT a procedimientos sin contrato explícito.
+- En revisiones de SQL añade el apartado **Semántica Oracle y transacciones**, con referencias concretas al SQL.
+- No ejecutes DDL/DML ni consultes bases reales si se pide solo revisión.

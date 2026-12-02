@@ -1,0 +1,49 @@
+{
+  "source": "P09 synthetic teaching snapshot; not a live Oracle schema",
+  "snapshotId": "claims-training-v1",
+  "table": "CLAIMS",
+  "columns": [
+    {
+      "name": "ID",
+      "type": "NUMBER(12)",
+      "nullable": false
+    },
+    {
+      "name": "POLICY_ID",
+      "type": "NUMBER(12)",
+      "nullable": false
+    },
+    {
+      "name": "INCIDENT_DATE",
+      "type": "DATE",
+      "nullable": false
+    },
+    {
+      "name": "REPORTED_AT",
+      "type": "DATE",
+      "nullable": false
+    },
+    {
+      "name": "AMOUNT",
+      "type": "NUMBER(12,2)",
+      "nullable": false
+    },
+    {
+      "name": "STATUS",
+      "type": "VARCHAR2(20)",
+      "nullable": false
+    },
+    {
+      "name": "DESCRIPTION",
+      "type": "VARCHAR2(200)",
+      "nullable": true
+    }
+  ],
+  "constraints": [
+    "PRIMARY KEY (ID)",
+    "FOREIGN KEY (POLICY_ID) REFERENCES POLICIES(ID)",
+    "CHECK (AMOUNT > 0)",
+    "CHECK (STATUS IN ('OPEN','IN_REVIEW','APPROVED','REJECTED'))"
+  ],
+  "note": "Illustrative constraints only; not authoritative for actual database."
+}

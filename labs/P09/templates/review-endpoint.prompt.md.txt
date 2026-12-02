@@ -1,0 +1,15 @@
+---
+name: review-endpoint
+description: Revisar un endpoint REST con una estructura de equipo reutilizable
+argument-hint: "[ruta del endpoint]"
+agent: ask
+---
+
+Revisa el endpoint indicado en la entrada del usuario. Si falta la ruta, solicítala. No edites archivos ni ejecutes comandos.
+
+Devuelve una revisión breve con tres apartados:
+1. Contrato HTTP: entradas, respuestas y códigos de estado.
+2. Documentación: comportamiento que debería constar y posibles omisiones.
+3. Seguridad: validación, autorización, datos sensibles y acceso a persistencia; distingue lo que no se puede verificar.
+
+Cita archivo y símbolo para cada hallazgo; no inventes controles ni ejecuciones. Termina con una recomendación prioritaria.

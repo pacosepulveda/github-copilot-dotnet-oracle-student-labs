@@ -1,0 +1,14 @@
+---
+name: oracle-review
+description: Revisa código Oracle SQL y PL/SQL de Insurance Claims Platform; úsala cuando se solicite revisar paquetes, consultas, transacciones o riesgos de persistencia.
+---
+
+# Procedimiento de revisión Oracle
+
+1. Identifica el archivo indicado y los procedimientos/funciones relevantes.
+2. Comprueba entradas, NULL, fechas y comportamiento cuando no hay coincidencias.
+3. Identifica escrituras, límites de transacción y errores; distingue comportamiento observado de garantías no verificadas.
+4. Comprueba riesgos de SQL dinámico y exposición de datos.
+5. Presenta una tabla breve: símbolo | evidencia | riesgo | prueba recomendada. Prioriza una recomendación.
+
+Solo revisión estática. No cambies archivos, ejecutes SQL, consultes bases de datos ni afirmes que se ejecutaron pruebas.

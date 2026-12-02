@@ -1,6 +1,6 @@
 # P08 — Copilot CLI y automatización reproducible
 
-Duración: 55 minutos. La entrada común contiene la solución de P07 y el material inicial de P08. Recupera el checkpoint público indicado por el instructor, conservando el trabajo anterior si lo necesitas. No es necesario aplicar parches. Usar Copilot CLI en modo Interactive con Manual Approval; comprobar cuenta y directorio. No usar permisos globales, MCP ni agentes personalizados. No leer ni mostrar .env, tokens, credenciales o archivos de configuración personales. No instalar paquetes, modificar C#/PL/SQL, reinicializar Oracle, hacer commit/push mediante el agente ni insertar datos generados.
+Duración: 55 minutos. El checkpoint inicial de P08 es 0f71718111a83b2278db270bd5722d90c22af194. La rama main contiene ahora la solución P08 y el material inicial P09. Para repetir P08 utiliza el checkpoint inicial indicado. Recupera el checkpoint público indicado por el instructor, conservando el trabajo anterior si lo necesitas. No es necesario aplicar parches. Usar Copilot CLI en modo Interactive con Manual Approval; comprobar cuenta y directorio. No usar permisos globales, MCP ni agentes personalizados. No leer ni mostrar .env, tokens, credenciales o archivos de configuración personales. No instalar paquetes, modificar C#/PL/SQL, reinicializar Oracle, hacer commit/push mediante el agente ni insertar datos generados.
 
 ## Preparación previa
 

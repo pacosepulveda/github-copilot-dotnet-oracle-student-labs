@@ -1,0 +1,29 @@
+[
+  {
+    "id": 980801,
+    "policyId": 101,
+    "incidentDate": "2026-03-15",
+    "reportedAt": "2026-03-18",
+    "amount": 1250.5,
+    "status": "OPEN",
+    "description": "Daño ficticio en un equipo de oficina durante una mudanza interna."
+  },
+  {
+    "id": 980802,
+    "policyId": 102,
+    "incidentDate": "2026-05-20",
+    "reportedAt": "2026-05-21",
+    "amount": 480.0,
+    "status": "IN_REVIEW",
+    "description": "Avería ficticia de un sistema de climatización tras una tormenta."
+  },
+  {
+    "id": 980803,
+    "policyId": 104,
+    "incidentDate": "2026-09-10",
+    "reportedAt": "2026-09-12",
+    "amount": 75.25,
+    "status": "APPROVED",
+    "description": "Rotura ficticia de material de señalización en un almacén."
+  }
+]

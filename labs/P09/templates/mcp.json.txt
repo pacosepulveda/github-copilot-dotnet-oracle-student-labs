@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "p09-claims": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "labs/P09/mcp/server.mjs"
+      ],
+      "tools": [
+        "describe_claim_schema"
+      ]
+    }
+  }
+}
