@@ -31,7 +31,8 @@ public static class ClaimRegistrationEndpoint
             }
 
             // TODO P01: use your completed ClaimValidationService method here.
-            if (!ClaimValidationService.CanRegisterClaim(policy, request.IncidentDate, request.Amount))
+            if (request.IncidentDate > policy.ActiveTo ||
+                !ClaimValidationService.CanRegisterClaim(policy, request.IncidentDate, request.Amount))
             {
                 // TODO P01: a claim outside active coverage must return HTTP 400.
                 return Results.BadRequest("Claim is outside active coverage.");

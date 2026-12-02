@@ -1,6 +1,6 @@
 # P04 — Refactorización y modernización sin regresiones
 
-Duración: 55 minutos. La entrada común contiene la solución de referencia de P03 y el código legacy inicial de P04, sin refactorizar. Sigue las instrucciones del instructor para crear una rama local desde el checkpoint público, guardando antes tus commits y cambios. No necesitas aplicar parches ni utilizar Python.
+Duración: 55 minutos. El checkpoint de entrada P04 es el commit 4fa97430362b561f506a623abfda2b69a94d413f. La rama main contiene ahora la solución P04 y el material inicial P05. Usa el checkpoint indicado por el instructor si necesitas repetir P04. Sigue las instrucciones del instructor para crear una rama local desde el checkpoint público, guardando antes tus commits y cambios. No necesitas aplicar parches ni utilizar Python.
 
 Detén solo tu API manual si está activa. Desde el Dev Container existente, instala el paquete Oracle actualizado y ejecuta la línea base:
 

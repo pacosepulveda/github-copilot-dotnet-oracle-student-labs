@@ -1,0 +1,4 @@
+[FIXTURE SINTÉTICO — sin datos ni credenciales reales]
+Consulta de laboratorio: policies, filtro por id = 102.
+Oracle error ORA-00904. Check database readiness, schema or SQL; do not print credentials.
+Fin de ejecución: código de retorno 1.

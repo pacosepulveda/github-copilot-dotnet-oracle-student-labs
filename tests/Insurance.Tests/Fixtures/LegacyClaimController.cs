@@ -6,7 +6,6 @@ public sealed record LegacyClaimStatusResponse(string Status);
 
 public sealed class LegacyClaimController : ControllerBase
 {
-    // Traditional MVC action convention: IActionResult with a ControllerBase helper.
-    public IActionResult GetStatus() =>
+    public ActionResult<LegacyClaimStatusResponse> GetStatus() =>
         Ok(new LegacyClaimStatusResponse("ready"));
 }

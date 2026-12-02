@@ -27,29 +27,27 @@ CREATE OR REPLACE PACKAGE pkg_claims AS
 END pkg_claims;
 -- @statement
 CREATE OR REPLACE PACKAGE BODY pkg_claims AS
-PROCEDURE summarize_claim_window(
-  p_policy_id IN NUMBER,
-  p_from_date IN DATE,
-  p_to_date IN DATE,
-  p_claim_count OUT NUMBER,
-  p_total_amount OUT NUMBER) IS
-BEGIN
-  SELECT
-    COUNT(CASE
-      WHEN policy_id = p_policy_id
-       AND incident_date >= TRUNC(p_from_date)
-       AND incident_date < TRUNC(p_to_date) + 1
-      THEN 1
-    END),
-    NVL(SUM(CASE
-      WHEN policy_id = p_policy_id
-       AND incident_date >= TRUNC(p_from_date)
-       AND incident_date < TRUNC(p_to_date) + 1
-      THEN amount
-    END), 0)
-  INTO p_claim_count, p_total_amount
-  FROM claims;
-END summarize_claim_window;
+   procedure summarize_claim_window (
+      p_policy_id    in number,
+      p_from_date    in date,
+      p_to_date      in date,
+      p_claim_count  out number,
+      p_total_amount out number
+   ) is
+   begin
+      select count(*),
+             nvl(
+                sum(amount),
+                0
+             )
+        into
+         p_claim_count,
+         p_total_amount
+        from claims
+       where policy_id = p_policy_id
+         and incident_date >= trunc(p_from_date)
+         and incident_date < trunc(p_to_date) + 1;
+   end summarize_claim_window;
   FUNCTION total_amount(p_policy_id IN NUMBER) RETURN NUMBER IS
     v_total NUMBER;
   BEGIN
