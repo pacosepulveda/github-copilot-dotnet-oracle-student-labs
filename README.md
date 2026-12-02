@@ -2,6 +2,14 @@
 
 Insurance Claims Platform, escenario ficticio para formación. Entorno inicial P00 validado en GitHub Codespaces.
 
+## Soluciones y material adicional
+
+- **[Soluciones paso a paso P00–P09](solutions/README.md)**: prompts completos, comandos, checkpoints públicos, código de referencia y comprobaciones para repetir las prácticas de forma autónoma.
+- **[Guía de Agent Skills en GitHub Copilot](docs/copilot-agent-skills.md)**: descubrimiento, estructura, recursos, seguridad y diferencias con instrucciones, prompts, agentes y MCP.
+- **[P10 — Crear, usar y verificar una Agent Skill](labs/P10/README.md)**: laboratorio adicional con datos sintéticos y validación determinista en Node.js; [solución paso a paso](labs/P10/SOLUTION.md).
+
+Para repetir prácticas anteriores, conserva tu trabajo y consulta los checkpoints de las soluciones. Actualizar a `main` no recupera los estados iniciales históricos ni restaura los datos de Oracle.
+
 ## Empieza aquí: elige tu entorno
 
 **[Guía completa de preparación del entorno (P00)](docs/setup-guide.md)**. Lee los requisitos iniciales y sigue solo uno de estos cuatro itinerarios:
@@ -68,7 +76,7 @@ Es **normal** durante los primeros 2-4 minutos: la base de datos Oracle del cont
 
 ## Recorrido del curso
 
-P00 entorno · P01 completaciones · P02 chat · P03 generación · P04 refactor · P05 testing · P06 seguridad · P07 agentes · P08 CLI · P09 personalización. Los laboratorios se publicarán progresivamente siguiendo las instrucciones del instructor. La versión actual incluye la solución de referencia de P08 y el material inicial de P09.
+P00 entorno · P01 completaciones · P02 chat · P03 generación · P04 refactor · P05 testing · P06 seguridad · P07 agentes · P08 CLI · P09 personalización. El curso dispone de soluciones paso a paso de P00 a P09 y de un laboratorio adicional P10 sobre Agent Skills. Consulta el [índice de soluciones](solutions/README.md) para seleccionar el checkpoint inicial y la referencia de cada ejercicio.
 
 ## Documentación
 
