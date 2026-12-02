@@ -4,7 +4,7 @@ Duración docente planificada: 60 minutos. Solo Copilot Chat Ask; aplicar manual
 
 ## Preparación previa (fuera de los 60 minutos)
 
-La entrada común contiene la solución de P05 y el material inicial de P06. Recupera el checkpoint indicado por el instructor, conservando el trabajo anterior si lo necesitas. No reconstruyas el contenedor ni reinicialices Oracle. Instala el paquete de referencia con `bash scripts/sql.sh database/packages/pkg_claims.sql`. El validador Node.js no requiere Python; se conserva el original Python como alternativa. El modo P06Lab requiere opt-in explícito y escucha únicamente en loopback:18086. No reenviar ni publicar ese puerto, ni utilizar datos reales.
+El checkpoint inicial de P06 es 48794921c26b71b74468acb471f6c1f0552d83f7. La rama main contiene ahora la solución P06 y el material inicial P07. Para repetir P06 utiliza el checkpoint inicial indicado. Recupera el checkpoint indicado por el instructor, conservando el trabajo anterior si lo necesitas. No reconstruyas el contenedor ni reinicialices Oracle. Instala el paquete de referencia con `bash scripts/sql.sh database/packages/pkg_claims.sql`. El validador Node.js no requiere Python; se conserva el original Python como alternativa. El modo P06Lab requiere opt-in explícito y escucha únicamente en loopback:18086. No reenviar ni publicar ese puerto, ni utilizar datos reales.
 
 En Codespaces o Dev Container, si Semgrep no está disponible, instalar una vez:
 
